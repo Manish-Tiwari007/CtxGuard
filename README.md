@@ -12,6 +12,8 @@ Diff-first context packing, best-effort secret redaction, token/cost budgeting, 
 
 ## Installation
 
+After the first PyPI release:
+
 ```bash
 pip install ctxguard-ai
 # Optional exact BPE tokenization and MCP server support:
@@ -19,6 +21,12 @@ pip install "ctxguard-ai[all]"
 ```
 
 The distribution is named `ctxguard-ai` on PyPI; its Python import package and command remain `ctxguard`. It requires Python 3.11 or newer. The CI workflow is configured to test Python 3.11–3.14 on Linux, macOS, and Windows.
+
+For development from a checkout, see [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Publishing
+
+The first release requires a PyPI Trusted Publisher configured for this repository. See the [publishing guide](./docs/publishing.md); no PyPI API token is used.
 
 ## Quick Usage
 
