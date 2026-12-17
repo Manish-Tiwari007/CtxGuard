@@ -1,0 +1,22 @@
+[
+  "aiohttp",
+  "click",
+  "django",
+  "fastapi",
+  "flask",
+  "httpx",
+  "numpy",
+  "pandas",
+  "pillow",
+  "pydantic",
+  "pytest",
+  "pyyaml",
+  "requests",
+  "rich",
+  "scikit-learn",
+  "scipy",
+  "sqlalchemy",
+  "tiktoken",
+  "tomli",
+  "typer"
+]

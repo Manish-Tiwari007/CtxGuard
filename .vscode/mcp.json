@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "ctxguard": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "ctxguard",
+        "mcp",
+        "--workspace",
+        "${workspaceFolder}"
+      ]
+    }
+  }
+}

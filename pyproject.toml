@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ctxguard-ai"
+version = "0.1.0"
+description = "Diff-first context packing, secret redaction, token budgeting, and AI dependency safety checks for LLMs and coding agents."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Manish Kumar Tiwari" }]
+keywords = ["llm", "context", "mcp", "security", "pypi", "copilot", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed",
+]
+dependencies = [
+  "httpx>=0.27.0,<1.0",
+  "rich>=13.7.0,<15.0",
+  "typer>=0.12.0,<1.0",
+]
+
+[project.optional-dependencies]
+tokens = ["tiktoken>=0.7.0"]
+mcp = ["mcp>=1.2.0"]
+all = ["tiktoken>=0.7.0", "mcp>=1.2.0"]
+
+[project.scripts]
+ctxguard = "ctxguard.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/Manish-Tiwari007/CtxGuard"
+Repository = "https://github.com/Manish-Tiwari007/CtxGuard"
+Issues = "https://github.com/Manish-Tiwari007/CtxGuard/issues"
+
+[dependency-groups]
+dev = [
+  "mypy>=1.11.0",
+  "pytest>=8.3.0",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ctxguard"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "RUF"]
+ignore = ["S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106"]
+"src/ctxguard/cli.py" = ["B008"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+packages = ["ctxguard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
