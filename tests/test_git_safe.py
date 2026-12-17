@@ -1,4 +1,3 @@
-import subprocess
 import sys
 from pathlib import Path
 
@@ -6,12 +5,7 @@ from ctxguard.git_safe import redact_url, run_git
 
 
 def _git(repo: Path, *args: str) -> None:
-    subprocess.run(
-        ["git", "-C", str(repo), *args],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+    run_git(repo, list(args))
 
 
 def test_run_git_uses_repository_and_suppresses_external_diff(tmp_path: Path) -> None:
@@ -32,7 +26,7 @@ def test_run_git_uses_repository_and_suppresses_external_diff(tmp_path: Path) ->
     )
     (repo / ".gitattributes").write_text("*.txt diff=evil\n", encoding="utf-8")
     (repo / "file.txt").write_text("content\n", encoding="utf-8")
-    _git(repo, "add", ".")
+    _git(repo, "add", "--", ".")
     _git(repo, "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-qm", "init")
     (repo / "file.txt").write_text("changed\n", encoding="utf-8")
 
